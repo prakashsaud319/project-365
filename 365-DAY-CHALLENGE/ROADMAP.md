@@ -1,75 +1,40 @@
-# Project 365 — Roadmap
+# Project 365 — Advanced Engineering Roadmap (summary)
 
-Period: **23 Dec 2026 → 22 Dec 2027** · Timezone: Asia/Kathmandu
+Period: **23 Dec 2026 → 22 Dec 2027** · Asia/Kathmandu · **Advanced Engineering Mode**
 
-The roadmap is adjusted to actual learning progress rather than followed
-blindly by date. Prakash does not start from zero: at Day 1 he already has
-25 public repositories, including full applications (TOURISM ONE, Sajilo
-Sawari, SajiloSite, Mahendranagar 3D City Twin, Ghar Design Studio) built
-with HTML/CSS/JavaScript and some Node.js. Month 1 therefore focuses on
-**closing real gaps in existing projects and hardening foundations**
-(testing, Git workflow, Python basics) instead of repeating beginner HTML.
+No beginner tutorials. No repetitive introductory exercises. The year builds
+on complex projects already shipped (see [AUDIT.md](AUDIT.md)) and targets:
+advanced independent software engineer, system architect, AI engineer and
+product developer.
 
-## Month 1 — Foundations, hardened (Days 1–31)
-- Testing discipline: `node:test`, edge cases, CI on every active repo.
-- Git/GitHub workflow: branches, descriptive commits, contribution hygiene.
-- JavaScript depth: modules, async, data structures — through real features.
-- Python fundamentals: file processing and small automation tools.
-- Close known gaps: unpublished fixes, untested live APIs, missing README links.
+Full detail: **[ROADMAP_365.md](ROADMAP_365.md)** — 52 weekly engineering
+objectives with daily actionable tasks for all 365 days, measurable
+milestones, weekly challenges and monthly deliverables.
+Standard for every major project: [ENGINEERING_STANDARD.md](ENGINEERING_STANDARD.md).
 
-## Month 2 — Frontend Development (Days 32–59)
-- React: components, props/state, hooks, routing.
-- Responsive, accessible interfaces; component architecture.
-- Rebuild one existing tool in React to compare honestly.
+## Arc of the year
 
-## Month 3 — Backend Development (Days 60–90)
-- Node.js + Express, REST API design.
-- Authentication, validation, error handling.
-- Database integration (PostgreSQL/Supabase), migrations.
+- **Weeks 1–8 — Engineering systems:** audit/truth sprint, testing systems,
+  advanced JS architecture, TypeScript, React architecture, frontend
+  performance/accessibility, design systems.
+- **Weeks 9–16 — Full-stack & real-time:** Node API engineering, database
+  engineering, auth/RBAC, real-time dispatch, background processing, API
+  contract testing, full-stack hardening (Itihas, Sajilo Sawari).
+- **Weeks 17–20 — Python & data engineering:** typed Python pipelines, ETL
+  for verified data, FastAPI/automation, data-quality systems.
+- **Weeks 21–26 — AI engineering:** grounded LLM apps, RAG + vector search,
+  tool-using agents, multi-agent orchestration, agent evaluation/observability.
+- **Weeks 27–34 — Geospatial & domain platforms:** OSM pipelines, PostGIS,
+  geospatial intelligence, real-time location, architecture/civil tech suite.
+- **Weeks 35–42 — Production engineering:** advanced React/backend, database
+  optimization, cybersecurity, DevOps/CI-CD, cloud, reliability/SLOs.
+- **Weeks 43–46 — Real users:** pilot readiness, verified-data field workflow,
+  accessibility/i18n, offline-first engineering.
+- **Weeks 47–52 — Advanced integrated system & portfolio:** multi-module
+  build, Android/distributed MeshLink, open-source polish, developer
+  portfolio case studies, final hardening and year gate.
 
-## Month 4 — Full-Stack Applications (Days 91–120)
-- Frontend + backend integration, user management, CRUD.
-- Deployment pipelines, environment management, monitoring basics.
-
-## Month 5 — Python and Automation (Days 121–151)
-- File/data processing, web automation, productivity tools.
-- A real automation used weekly (dataset cleaning, reporting, backups).
-
-## Month 6 — Artificial Intelligence (Days 152–181)
-- AI API integration, chatbots, intelligent search, document processing.
-- Honest evaluation: measure quality, label AI output, humans verify.
-
-## Month 7 — Geospatial and Mapping (Days 182–212)
-- OpenStreetMap, Leaflet, geospatial data pipelines.
-- Location-based features for existing Nepal projects (real data only).
-
-## Month 8 — Architecture & Civil Engineering Technology (Days 213–243)
-- BOQ/quantity estimation, construction management, site planning tools.
-- Building design support tools that architecture students actually use.
-
-## Month 9 — Advanced Full-Stack (Days 244–273)
-- Advanced React and backend architecture.
-- Database optimization, application security, performance budgets.
-
-## Month 10 — Real-World Problem Solving (Days 274–304)
-- Pick real problems with real users; gather feedback; iterate.
-- Improve existing applications based on that feedback.
-
-## Month 11 — Advanced Projects (Days 305–334)
-- One larger integrated application: AI + external APIs + dashboards.
-- Complete deployment pipeline with tests and observability.
-
-## Month 12 — Portfolio and Finalization (Days 335–365)
-- Finish unfinished projects; code-quality pass; final code reviews.
-- Technical documentation for every kept repository.
-- Deploy final applications; organize GitHub; developer portfolio.
-- Year report: technologies learned, achievements, honest reflection.
-
-## Project rules (every major project)
-
-Clear problem · target users · functional requirements · technical
-architecture · appropriate stack · clean UI · working backend where required ·
-sound database structure · error handling · input validation · testing ·
-documentation · deployment where practical · maintained repository.
-
-Do not start another major project while several existing ones are incomplete.
+Existing meaningful projects are improved before new repositories are
+created. Priorities P0–P3 are in [AUDIT.md](AUDIT.md). Progress is tracked
+by measurable milestones (tests, CI, verified data, performance budgets,
+eval scores, live flows), not commit counts.

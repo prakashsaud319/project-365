@@ -40,7 +40,10 @@ computes completion, streaks and missed days.
 ## Documents
 
 - [Daily log](365-DAY-CHALLENGE/DAILY_LOG.md) — one entry per day, the official record
-- [Roadmap](365-DAY-CHALLENGE/ROADMAP.md) — the 12-month plan, adapted to actual progress
+- [Audit](365-DAY-CHALLENGE/AUDIT.md) — Day 1 source-code audit of all 25 public repositories
+- [Roadmap](365-DAY-CHALLENGE/ROADMAP.md) — advanced engineering arc of the year
+- [365-day roadmap](365-DAY-CHALLENGE/ROADMAP_365.md) — 52 weekly objectives, daily tasks, measurable milestones
+- [Engineering standard](365-DAY-CHALLENGE/ENGINEERING_STANDARD.md) — PRD → architecture → testing → security → deployment
 - [Week 1 plan](365-DAY-CHALLENGE/WEEK_01.md) — days 1–7
 - [Project inventory](365-DAY-CHALLENGE/PROJECTS.md) — existing projects and their status at Day 1
 
