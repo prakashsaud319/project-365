@@ -1,0 +1,1 @@
+{"description":"Project 365 — one year of daily software engineering: tracker, roadmap and daily log","engines":{"node":">=18"},"name":"project-365","private":true,"scripts":{"check":"node src/cli.mjs --check","progress":"node src/cli.mjs","test":"node --test"},"type":"module","version":"1.0.0"}
