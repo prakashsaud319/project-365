@@ -25,5 +25,5 @@ Entry format (validated by `npm run check`):
 - **Technologies:** JavaScript (Node.js, ES modules), node:test, Git, GitHub Actions, Markdown
 - **Problems encountered:** The generic Month 1 plan (beginner HTML/CSS) does not match reality — flagships like TOURISM ONE and Sajilo Sawari already exist, with real open gaps. Also, a daily log entry cannot contain the hash of the commit that creates it.
 - **Solutions implemented:** Rewrote Month 1 as "foundations, hardened": close known gaps in existing projects while building testing/Git/Python discipline. Log entry references the Day 1 feature commit and is itself committed right after it.
-- **Commit:** project-365 COMMIT_HASH_PENDING
+- **Commit:** project-365 0019584
 - **Next objective:** Day 2 — Drawing-to-Model Lab: publish the fixed aspect-ratio bug and verify the live builder.
