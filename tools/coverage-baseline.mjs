@@ -11,12 +11,9 @@
 
 import { spawnSync } from "node:child_process";
 import { basename, resolve } from "node:path";
-import { parseCoverageReport, baselineRow } from "../src/coverage.mjs";
+import { parseCoverageReport, baselineRow, parseBaselineArgs } from "../src/coverage.mjs";
 
-const args = process.argv.slice(2);
-const noteIdx = args.indexOf("--note");
-const note = noteIdx === -1 ? "" : (args[noteIdx + 1] ?? "");
-const dirArg = args.find((a, i) => !a.startsWith("--") && i !== noteIdx + 1);
+const { dir: dirArg, note } = parseBaselineArgs(process.argv.slice(2));
 const dir = resolve(dirArg ?? process.cwd());
 
 const run = spawnSync(

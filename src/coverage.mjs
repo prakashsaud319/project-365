@@ -61,3 +61,21 @@ export function baselineRow({ date, repo, report, tests, note = "" }) {
   const t = report?.total ?? {};
   return `| ${date} | ${repo} | ${pct(t.line)} | ${pct(t.branch)} | ${pct(t.funcs)} | ${tests} | ${note} |`;
 }
+
+/**
+ * Parse coverage-baseline CLI args: [repo-dir] [--note "text"].
+ * Returns { dir, note } with dir null when omitted (caller defaults to
+ * cwd). Day 9 bug: the original inline parsing excluded argv[0] when
+ * --note was absent (noteIdx -1 made `i !== noteIdx + 1` mean i !== 0),
+ * so the tool silently measured the current directory instead of the
+ * repo it was pointed at — a baseline for the wrong repo.
+ */
+export function parseBaselineArgs(args) {
+  const noteIdx = args.indexOf("--note");
+  const note = noteIdx === -1 ? "" : (args[noteIdx + 1] ?? "");
+  const dir =
+    args.find(
+      (a, i) => !a.startsWith("--") && (noteIdx === -1 || i !== noteIdx + 1),
+    ) ?? null;
+  return { dir, note };
+}

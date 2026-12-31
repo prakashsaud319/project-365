@@ -13,3 +13,4 @@ recorded for trend, not chased for its own sake.
 | Date | Repo | Line % | Branch % | Funcs % | Tests | Note |
 |---|---|---|---|---|---|---|
 | 2026-12-30 | project-365 | 97.77 | 81.87 | 97.62 | 23/23 | Day 8 baseline; cli.mjs not imported by tests, so invisible to coverage |
+| 2026-12-31 | sajilosite | 98.11 | 89.58 | 90.91 | 18/18 | Day 9: geo-solar math extracted to js/geo-solar.js; index.html DOM wiring not imported by tests, invisible to coverage |

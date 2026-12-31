@@ -69,3 +69,24 @@ test("baselineRow renders percentages and never fabricates zeros", () => {
     "| 2026-12-30 | x | — | — | — | 0/0 |  |",
   );
 });
+
+import { parseBaselineArgs } from "../src/coverage.mjs";
+
+test("parseBaselineArgs: repo dir without --note is not dropped (Day 9 bug)", () => {
+  assert.deepEqual(parseBaselineArgs(["/tmp/sajilosite"]), {
+    dir: "/tmp/sajilosite",
+    note: "",
+  });
+});
+
+test("parseBaselineArgs: dir and note in either order, and neither", () => {
+  assert.deepEqual(parseBaselineArgs(["repo", "--note", "hi there"]), {
+    dir: "repo",
+    note: "hi there",
+  });
+  assert.deepEqual(parseBaselineArgs(["--note", "hi there", "repo"]), {
+    dir: "repo",
+    note: "hi there",
+  });
+  assert.deepEqual(parseBaselineArgs([]), { dir: null, note: "" });
+});
