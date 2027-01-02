@@ -59,9 +59,15 @@ export function weeklyMetrics(entries, { week, today }) {
   if (!today) throw new Error("weeklyMetrics requires a `today` date");
   const range = weekRange(week);
   const todayNumber = dayForDate(today);
-  const inWeek = entries
-    .filter((e) => e.day >= range.startDay && e.day <= range.endDay)
-    .sort((a, b) => a.day - b.day);
+  // One entry per day: duplicates (flagged by validateLog) must not
+  // double-count technologies, commits or logged days in a review.
+  const byDay = new Map();
+  for (const e of entries) {
+    if (e.day >= range.startDay && e.day <= range.endDay && !byDay.has(e.day)) {
+      byDay.set(e.day, e);
+    }
+  }
+  const inWeek = [...byDay.values()].sort((a, b) => a.day - b.day);
   const logged = new Set(inWeek.map((e) => e.day));
 
   const missedDays = [];
@@ -89,7 +95,9 @@ export function weeklyMetrics(entries, { week, today }) {
     .filter((c) => c.hash);
   const reposTouched = [...new Set(commits.map((c) => c.repo).filter(Boolean))];
 
-  const cumulativeLogged = entries.filter((e) => e.day <= range.endDay).length;
+  const cumulativeLogged = new Set(
+    entries.map((e) => e.day).filter((d) => d >= 1 && d <= range.endDay),
+  ).size;
 
   return {
     ...range,

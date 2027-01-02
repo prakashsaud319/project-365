@@ -80,3 +80,19 @@ test("weeklyMetrics ignores entries outside the week for weekly counts", () => {
   assert.deepEqual(m.loggedDays, [8]);
   assert.equal(m.cumulativeLogged, 2);
 });
+
+// Day 11 edge cases.
+test("weeklyMetrics: duplicate day entries are counted once", () => {
+  const dup = entry(1, "2026-12-23");
+  const m = weeklyMetrics([dup, dup, entry(2, "2026-12-24")], { week: 1, today: "2026-12-25" });
+  assert.deepEqual(m.loggedDays, [1, 2]);
+  assert.equal(m.loggedCount, 2);
+  assert.equal(m.cumulativeLogged, 2);
+});
+
+test("weeklyMetrics: final week 53 contains only Day 365", () => {
+  const m = weeklyMetrics([], { week: 53, today: "2027-12-22" });
+  assert.equal(m.daysInWeek, 1);
+  assert.deepEqual(m.pendingDays, [365]);
+  assert.deepEqual(m.missedDays, []);
+});
