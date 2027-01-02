@@ -110,3 +110,25 @@ test("today is never counted as missed before its session", () => {
   // Streak still counts through yesterday while today is pending.
   assert.equal(stats.currentStreak, 1);
 });
+
+// Day 11 edge cases: stats must stay honest on malformed logs.
+test("computeStats: duplicates and out-of-range days do not inflate completion", () => {
+  const entries = [entry(1, "2026-12-23"), entry(1, "2026-12-23"), entry(999, "2029-01-01"), entry(0, "2026-12-22")];
+  const stats = computeStats(entries, { today: "2026-12-24" });
+  assert.equal(stats.completed, 1);
+  assert.ok(stats.percentComplete <= 100);
+});
+
+test("computeStats: streak survives checking after the final day", () => {
+  const entries = [entry(364, "2027-12-21"), entry(365, "2027-12-22")];
+  const stats = computeStats(entries, { today: "2028-01-15" });
+  assert.equal(stats.currentStreak, 2);
+  assert.equal(stats.daysRemaining, 363);
+});
+
+test("computeStats: before Day 1 nothing is missed or completed", () => {
+  const stats = computeStats([], { today: "2026-12-01" });
+  assert.equal(stats.completed, 0);
+  assert.deepEqual(stats.missedDays, []);
+  assert.equal(stats.currentStreak, 0);
+});

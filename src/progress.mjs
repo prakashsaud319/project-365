@@ -141,7 +141,11 @@ export function validateLog(entries, { startDate = START_DATE, today = null } = 
  */
 export function computeStats(entries, { startDate = START_DATE, today } = {}) {
   if (!today) throw new Error("computeStats requires a `today` date");
-  const loggedDays = new Set(entries.map((e) => e.day));
+  // Only real challenge days count: duplicate or out-of-range entries
+  // (which validateLog flags) must not inflate completion past 100%.
+  const loggedDays = new Set(
+    entries.map((e) => e.day).filter((d) => Number.isInteger(d) && d >= 1 && d <= TOTAL_DAYS),
+  );
   const todayNumber = dayForDate(today, startDate);
 
   const missedDays = [];
@@ -160,13 +164,18 @@ export function computeStats(entries, { startDate = START_DATE, today } = {}) {
   // Current streak: consecutive logged days ending today, or yesterday
   // if today's session has not happened yet.
   let currentStreak = 0;
-  let cursor = loggedDays.has(todayNumber) ? todayNumber : todayNumber - 1;
+  // Clamp to the challenge end so checking after Day 365 still reports
+  // the finishing streak instead of 0.
+  let cursor = Math.min(
+    loggedDays.has(todayNumber) ? todayNumber : todayNumber - 1,
+    TOTAL_DAYS,
+  );
   while (cursor >= 1 && loggedDays.has(cursor)) {
     currentStreak += 1;
     cursor -= 1;
   }
 
-  const completed = entries.length;
+  const completed = loggedDays.size;
   const last = entries.length ? entries[entries.length - 1] : null;
 
   return {
