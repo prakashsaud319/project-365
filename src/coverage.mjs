@@ -57,9 +57,12 @@ export function parseCoverageReport(text) {
  * rather than a fabricated 0.
  */
 export function baselineRow({ date, repo, report, tests, note = "" }) {
-  const pct = (v) => (v === null || v === undefined ? "—" : v.toFixed(2));
+  const pct = (v) =>
+    v === null || v === undefined || !Number.isFinite(v) ? "—" : v.toFixed(2);
+  // A pipe in a note/repo would silently break the markdown table row.
+  const cell = (v) => String(v ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
   const t = report?.total ?? {};
-  return `| ${date} | ${repo} | ${pct(t.line)} | ${pct(t.branch)} | ${pct(t.funcs)} | ${tests} | ${note} |`;
+  return `| ${cell(date)} | ${cell(repo)} | ${pct(t.line)} | ${pct(t.branch)} | ${pct(t.funcs)} | ${cell(tests)} | ${cell(note)} |`;
 }
 
 /**

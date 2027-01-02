@@ -90,3 +90,14 @@ test("parseBaselineArgs: dir and note in either order, and neither", () => {
   });
   assert.deepEqual(parseBaselineArgs([]), { dir: null, note: "" });
 });
+
+// Day 11 edge cases.
+test("baselineRow: pipes in notes are escaped, NaN percentages render as missing", () => {
+  const row = baselineRow({
+    date: "2027-01-02", repo: "demo",
+    report: { total: { line: NaN, branch: 50, funcs: undefined } },
+    tests: "1/1", note: "a | b\nsecond line",
+  });
+  assert.match(row, /\| — \| 50\.00 \| — \|/);
+  assert.match(row, /a \\\| b second line/);
+});
